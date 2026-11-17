@@ -902,6 +902,49 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   });
   stopBtn.addEventListener('click',()=>{if(!ended){stopped=true;paused=false;flushWaiters();}});
 })();
+
+// visitor ping: emails Prit when someone opens the live site, via Web3Forms
+// no cookies, no IP, no user agent - just coarse visit context, one per tab per day
+(function(){
+  try{
+    // production only: no pings from local files, dev servers or preview deploys
+    if(location.hostname!=='portfolioprit.vercel.app')return;
+    // headless browsers and prefetches are not real visitors
+    if(navigator.webdriver)return;
+    let last=0;try{last=+sessionStorage.getItem('visit-ping')||0;}catch(e){}
+    const now=Date.now();
+    if(now-last<864e5)return;
+    try{sessionStorage.setItem('visit-ping',String(now));}catch(e){}
+    const send=()=>{
+      try{
+        let ref='direct';
+        if(document.referrer){try{ref=new URL(document.referrer).origin;}catch(e){ref='unknown';}}
+        fetch('https://api.web3forms.com/submit',{
+          method:'POST',
+          headers:{'Content-Type':'application/json',Accept:'application/json'},
+          keepalive:true,
+          body:JSON.stringify({
+            access_key:'a8d68c89-01f2-4182-8f80-1afa2b4ec258',
+            subject:'Someone opened your portfolio',
+            from_name:'Portfolio visit ping',
+            source:'visit-ping',
+            page:location.pathname,
+            referrer:ref,
+            language:navigator.language,
+            timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'unknown',
+            device:matchMedia('(pointer: coarse)').matches?'coarse pointer (touch)':'fine pointer (mouse)',
+            screen:screen.width+' x '+screen.height,
+            visitor_local_time:new Date().toLocaleString(),
+            utc_time:new Date().toUTCString()
+          })
+        }).catch(err=>console.warn('visit ping failed',err));
+      }catch(err){console.warn('visit ping failed',err);}
+    };
+    // wait out Chrome prefetch/prerender so only actually viewed pages ping
+    if(document.prerendering)addEventListener('visibilitychange',()=>{if(!document.prerendering)send();},{once:true});
+    else send();
+  }catch(err){console.warn('visit ping failed',err);}
+})();
 </script>
 </body>
 </html>
