@@ -269,6 +269,19 @@ section{padding-block:clamp(4rem,9vw,7rem)}
 .chips span:hover{border-color:var(--cobalt);color:var(--cobalt);transform:translateY(-1px)}
 @media (max-width:760px){.skill{grid-template-columns:1fr;gap:.7rem}}
 
+/* problem solving */
+.practice{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.1rem;align-items:center;margin-top:2.5rem;padding:1.05rem 1.25rem;border:1px solid var(--line);border-radius:16px;background:var(--raise);text-decoration:none;transition:border-color .2s,transform .2s}
+.practice:hover{border-color:var(--cobalt);transform:translateY(-2px)}
+.p-mark{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.p-mark svg{width:21px;height:21px}
+.p-body b{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem}
+.p-body span{display:block;color:var(--muted);font-size:.94rem;margin-top:.15rem}
+.p-go{display:inline-flex;align-items:center;gap:.45rem;font-size:.9rem;color:var(--muted);white-space:nowrap;transition:color .2s}
+.p-go svg{width:15px;height:15px;transition:transform .2s}
+.practice:hover .p-go{color:var(--cobalt)}
+.practice:hover .p-go svg{transform:translate(2px,-2px)}
+@media (max-width:760px){.practice{grid-template-columns:auto minmax(0,1fr);row-gap:.75rem}.p-go{grid-column:2;justify-self:start}}
+
 /* certifications */
 .certs{margin-top:4rem}
 .certs h3{font-size:1.5rem;margin-bottom:1.2rem}
@@ -350,7 +363,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <p class="lede">M.Sc. AI &amp; Robotics student, formerly a working student at INFINITE Mind. I build RAG and fine-tuning pipelines for companies that can’t send their data to an external API.</p>
       <div class="ctas">
         <a class="btn primary" href="mailto:Dhananipreet101@gmail.com?subject=Interview%20inquiry">Email me</a>
-        <a class="btn ghost" href="Prit_Dhanani_CV.pdf?v=3eb584b3f45d" download>Download CV</a>
+        <a class="btn ghost" href="Prit_Dhanani_CV.pdf?v=148a85b23ed4" download>Download CV</a>
         <a class="btn ghost" href="https://github.com/preetdhanani" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -609,6 +622,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <div class="skill"><h3>Classic ML &amp; data</h3><div class="chips"><span>TensorFlow</span><span>Keras</span><span>Scikit-learn</span><span>XGBoost</span><span>Pandas</span><span>NumPy</span><span>PostgreSQL</span></div></div>
       <div class="skill"><h3>Apps</h3><div class="chips"><span>Python</span><span>FastAPI</span><span>Django</span><span>React</span><span>Streamlit</span></div></div>
     </div>
+    <a class="practice" href="https://leetcode.com/u/pd84697/" target="_blank" rel="noopener">
+      <span class="p-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 7.6 4.7 12.3l4.5 4.4"/><path d="M14.8 7.6l4.5 4.7-4.5 4.4"/></svg></span>
+      <span class="p-body"><b>LeetCode</b><span>Algorithm and data structure practice, with my problem solving profile.</span></span>
+      <span class="p-go">leetcode.com/u/pd84697<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9.5 7H17v7.5"/></svg></span>
+    </a>
     <div class="certs">
       <h3>Certifications</h3>
       <svg style="display:none" aria-hidden="true">
@@ -668,10 +686,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
     <h2>Have a model that needs to behave?</h2>
     <a class="mail" href="mailto:Dhananipreet101@gmail.com?subject=Project%20inquiry">Dhananipreet101@gmail.com</a><button class="copy-btn" id="copyMail" type="button">Copy email</button>
     <div class="socials">
-      <a class="btn ghost" href="Prit_Dhanani_CV.pdf?v=3eb584b3f45d" download>Download CV</a>
+      <a class="btn ghost" href="Prit_Dhanani_CV.pdf?v=148a85b23ed4" download>Download CV</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/prit-dhanani/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn ghost" href="https://github.com/preetdhanani" target="_blank" rel="noopener">GitHub</a>
       <a class="btn ghost" href="https://huggingface.co/Prit84697" target="_blank" rel="noopener">Hugging Face</a>
+      <a class="btn ghost" href="https://leetcode.com/u/pd84697/" target="_blank" rel="noopener">LeetCode</a>
       <p class="next-step">Happy to walk through any of the five systems in an interview.</p>
     </div>
   </div>
