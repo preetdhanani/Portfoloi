@@ -21,15 +21,15 @@ Broad LLM engineering identity: fine-tuning, alignment (SFT/DPO), retrieval, age
 ## Operating Context
 
 - Solo maintainer edits one `index.html` by hand; no build step, no framework, deploy is push-and-live.
-- Live at https://portfolioprit.vercel.app/ on Vercel. The README still instructs GitHub Pages deploy, which is stale.
+- Live at https://portfolioprit.vercel.app/ on Vercel; deploys are automatic on push to main (github.com/preetdhanani/Portfoloi).
 - The projects section doubles as interview material ("Four systems I'd walk you through in an interview"), so it must survive close reading, not just skimming.
 
 ## Capabilities and Constraints
 
 - Plain HTML/CSS/JS in a single file; keep it dependency-free unless a future decision says otherwise.
-- Content truth on the site: two years of client work (India, then Munich); Generative AI Engineer working student at INFINITE Mind GmbH, Munich (Sep 2025 to now); AI Engineer at Woxxin Solution Pvt. Ltd, India (Oct 2023 to Jul 2024); M.Sc. AI & Robotics student at Hochschule Hof.
-- Employment status is in transition: the INFINITE Mind working-student role is ending or changing. The exact new status, title and dates are undecided. Do not invent them; ask before writing any availability copy.
-- Featured projects: ScoutFox AI Browser Agent (open-source Chrome extension, MIT), Local LLM Training & Optimization Suite, Production RAG Platform, Deck Engine; a longer tail lives on GitHub.
+- Content truth on the site: two years of client work (India, then Munich); Generative AI Engineer working student at INFINITE Mind GmbH, Munich (Sep 2025 to Nov 2026, role ended); AI Engineer at Woxxin Solution Pvt. Ltd, India (Oct 2023 to Jul 2024); M.Sc. AI & Robotics student at Hochschule Hof.
+- Employment status: the INFINITE Mind working-student role ended in Nov 2026. The page carries an "Open to work" availability line (approved by Prit, Dec 2026).
+- Featured projects: Tark browser agent (open-source Chrome MV3 extension, MIT), Local LLM Training & Optimization Suite, Production RAG Platform, Deck Engine; a longer tail lives on GitHub.
 - Contact channels: Dhananipreet101@gmail.com, LinkedIn, GitHub (preetdhanani), Hugging Face (Prit84697).
 
 ## Brand Commitments
@@ -43,8 +43,8 @@ Broad LLM engineering identity: fine-tuning, alignment (SFT/DPO), retrieval, age
 - Real CV at the repo root: `Prit_Dhanani_CV.pdf`. The README points at `assets/Prit_Dhanani_CV.pdf`, a path mismatch to reconcile before relying on it.
 - Real portrait photo, embedded in the page (the README's `assets/prit-dhanani.jpg` reference is stale).
 - Real client work with metrics: 35% retrieval efficiency gain, 22% chatbot accuracy gain, 30% faster deployment cycles, 3 production systems shipped to enterprise clients.
-- A live in-page ScoutFox browser demo (simulated agent run).
-- Seventeen real certifications with verifiable credential URLs, listed in the Certifications block: the Microsoft Foundry multi-agent series, AZ-400, LangChain Academy agent courses, the Hugging Face Agents Course, AWS Certified AI Practitioner and IBM SkillsBuild badges.
+- A live in-page Tark browser demo (simulated agent run).
+- Six certifications with verifiable credential URLs in the Certifications block (as of Dec 2026): the Microsoft Foundry multi-agent series, AZ-400 and LangChain Academy agent courses. Newer LinkedIn certifications are pending sync.
 - No testimonials, press or client logos. Do not add any without a real, attributable source.
 
 ## Product Principles
