@@ -538,16 +538,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
     <article class="feature">
       <div>
-        <h3>Production RAG Platform</h3>
-        <p class="kicker">Hybrid retrieval, reranking and live evaluation</p>
-        <p>BM25 keyword search and FAISS vector search run side by side, then a cross-encoder reranks the merged results. Query expansion helps with vague questions and prompt compression keeps the context small.</p>
-        <p>An ingestion pipeline turns PDFs, Markdown, HTML and crawled docs into one index. MLflow tracks retrieval scores, latency and answer faithfulness against reference queries.</p>
+        <h3>Mietproof</h3>
+        <p class="kicker">BGB rental law RAG with citations you can check</p>
+        <p>Ask German rental law questions in English. BM25 and multilingual-e5 semantic search run side by side, fused by reciprocal rank fusion. A calibrated scope gate declines off-topic questions before the LLM is called - no tokens, no made-up answers.</p>
+        <p>The model only writes [n]; code maps each marker to a real § and a verifier checks every German quote word for word. A failed draft is retried once with the failures as feedback, then refused. The Diagnose panel shows every step's real numbers.</p>
         <div class="metrics">
-          <div><b>+35%</b><span>retrieval efficiency</span></div>
-          <div><b>−40%</b><span>tokens per request</span></div>
+          <div><b>93%</b><span>hit rate @ 5, hybrid retrieval (28/30)</span></div>
+          <div><b>12.5 ms</b><span>p95 retrieval latency</span></div>
+          <div><b>90</b><span>tests; evals gate every PR</span></div>
         </div>
-        <ul class="stack"><li>LlamaIndex</li><li>LangChain</li><li>FAISS</li><li>BM25</li><li>sentence-transformers</li><li>MLflow</li><li>Docker</li></ul>
-        <a class="link" href="https://github.com/preetdhanani/Llamaindex-Quest-Semantic-Crawl-to-Answer-Engine-main" target="_blank" rel="noopener">View on GitHub</a>
+        <ul class="stack"><li>Python</li><li>BM25</li><li>multilingual-e5</li><li>Reciprocal rank fusion</li><li>Eval gates in CI</li><li>BGB §§ 535-580a · 298 chunks</li></ul>
+        <a class="link" href="https://github.com/preetdhanani/Mietproof" target="_blank" rel="noopener">View on GitHub</a>
       </div>
       <div class="viz reveal">
         <svg viewBox="0 0 420 240" role="img" aria-label="Diagram of the hybrid retrieval pipeline">
@@ -562,12 +563,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
           <text class="svgtxt" x="200" y="58" text-anchor="middle">BM25</text>
           <text class="svgmut" x="200" y="74" text-anchor="middle">keywords</text>
           <rect class="node" x="150" y="158" width="100" height="44" rx="12"/>
-          <text class="svgtxt" x="200" y="178" text-anchor="middle">FAISS</text>
+          <text class="svgtxt" x="200" y="178" text-anchor="middle">e5</text>
           <text class="svgmut" x="200" y="194" text-anchor="middle">meaning</text>
           <rect class="node hot" x="300" y="98" width="80" height="44" rx="12"/>
-          <text class="svgtxt" x="340" y="125" text-anchor="middle">Rerank</text>
+          <text class="svgtxt" x="340" y="125" text-anchor="middle">Fusion</text>
           <circle cx="412" cy="120" r="7" fill="var(--signal)"/>
-          <text class="svgmut" x="0" y="232">Faithfulness and latency logged to MLflow on every query</text>
+          <text class="svgmut" x="0" y="232">Every answer cites its § - quotes verified word for word</text>
         </svg>
       </div>
     </article>
@@ -611,8 +612,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
         <li class="extra"><a href="https://github.com/preetdhanani/Airline-Passenger-Referral-Analytics-and-Forecast" target="_blank" rel="noopener"><span class="n">Airline Referral Forecast</span><span class="d">Cleaning, analysis and models that predict whether passengers recommend an airline.</span><span class="t">Data science</span></a></li>
         <li class="extra"><a href="https://github.com/preetdhanani/Bachelor-Thesis" target="_blank" rel="noopener"><span class="n">Bachelor thesis</span><span class="d">Exploratory analysis of US accident data and diabetes prediction models.</span><span class="t">Research</span></a></li>
         <li class="extra"><a href="https://github.com/preetdhanani/Routine-and-Task-tracker-Goal-Tracker-app-" target="_blank" rel="noopener"><span class="n">Routine &amp; Goal Tracker</span><span class="d">A Next.js app for daily routines, tasks and goals.</span><span class="t">Full-stack</span></a></li>
+        <li class="extra"><a href="https://github.com/preetdhanani/Llamaindex-Quest-Semantic-Crawl-to-Answer-Engine-main" target="_blank" rel="noopener"><span class="n">Production RAG Platform</span><span class="d">Hybrid BM25 + FAISS retrieval with reranking and MLflow evaluation. 35% more efficient retrieval, 40% fewer tokens per request.</span><span class="t">RAG</span></a></li>
       </ul>
-      <button class="disclose" id="moreToggle" type="button">Show 5 more projects</button>
+      <button class="disclose" id="moreToggle" type="button">Show 6 more projects</button>
     </div>
   </div>
 </section>
@@ -923,7 +925,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
     });
   };
   wireDisclose('certsToggle',certsList,'All 25 credentials','Show fewer');
-  wireDisclose('moreToggle',moreList,'Show 5 more projects','Show fewer');
+  wireDisclose('moreToggle',moreList,'Show 6 more projects','Show fewer');
   const copyBtn=document.getElementById('copyMail');
   if(copyBtn)copyBtn.addEventListener('click',async()=>{
     try{await navigator.clipboard.writeText('Dhananipreet101@gmail.com');copyBtn.textContent='Copied!';}

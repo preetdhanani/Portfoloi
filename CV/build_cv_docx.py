@@ -207,16 +207,15 @@ para_tech("Tech: Python 3.13, Pydantic, JSON Schema, python-pptx, Anthropic and 
 p = doc.add_paragraph()
 p.paragraph_format.space_before = Pt(2)
 p.paragraph_format.space_after = Pt(1)
-add_hyperlink(p, "https://github.com/preetdhanani/Llamaindex-Quest-Semantic-Crawl-to-Answer-Engine-main", "Production RAG Platform: Hybrid Retrieval, Reranking & Real-Time Evaluation", size=10, bold=True, color=INK)
-bullet("Engineered a RAG pipeline combining BM25 sparse search, FAISS dense vector retrieval, query "
-       "expansion and a cross-encoder reranking layer, improving retrieval efficiency by 35% and reducing "
-       "hallucinations.")
-bullet("Designed an ingestion pipeline that parses, cleans and semantically chunks heterogeneous sources "
-       "(PDF, Markdown, HTML, crawled documentation) into one index with embeddings.")
-bullet("Integrated an MLflow observability layer tracking retrieval similarity scores, query latency and "
-       "answer faithfulness against reference queries; applied prompt compression, cutting token payload "
-       "by 40%.")
-para_tech("Tech: LlamaIndex, LangChain, FAISS, BM25, sentence-transformers, FastAPI, Docker, MLflow, PostgreSQL.")
+add_hyperlink(p, "https://github.com/preetdhanani/Mietproof", "Mietproof: BGB Rental Law RAG with Checkable Citations", size=10, bold=True, color=INK)
+bullet("Built a RAG system over the German Civil Code (BGB \u00a7\u00a7 535-580a, 298 chunks) that answers rental law "
+       "questions in English with citations you can check: hybrid BM25 + multilingual-e5 retrieval fused by "
+       "reciprocal rank fusion, measured at 93% hit rate @ 5 (28/30) with 12.5 ms p95 latency.")
+bullet("Calibrated scope gate declines off-topic questions before the LLM runs (no tokens, no made-up answers); "
+       "a citation verifier maps every [n] to a real \u00a7 and checks every German quote word for word.")
+bullet("Evals gate every pull request (90 tests, retrieval gate \u2265 90%); the Diagnose panel exposed a tokenizer "
+       "bug that split \u201cK\u00fcndigung\u201d - fixed and re-verified.")
+para_tech("Tech: Python, BM25, multilingual-e5, reciprocal rank fusion, pytest, eval gates in CI.")
 
 p = doc.add_paragraph()
 p.paragraph_format.space_before = Pt(2)
