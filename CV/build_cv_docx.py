@@ -17,8 +17,8 @@ LINK = RGBColor(0x2B, 0x47, 0xD9)
 
 doc = Document()
 for section in doc.sections:
-    section.top_margin = Cm(1.1)
-    section.bottom_margin = Cm(0.8)
+    section.top_margin = Cm(1.0)
+    section.bottom_margin = Cm(0.6)
     section.left_margin = Cm(1.4)
     section.right_margin = Cm(1.4)
 
@@ -44,7 +44,7 @@ def para(text="", size=10, bold=False, color=None, space_after=2, align=None):
 
 def heading(text):
     p = para(text.upper(), size=10, bold=True, color=INK, space_after=2)
-    p.paragraph_format.space_before = Pt(3)
+    p.paragraph_format.space_before = Pt(2)
     pPr = p._p.get_or_add_pPr()
     borders = OxmlElement("w:pBdr")
     bottom = OxmlElement("w:bottom")
@@ -273,13 +273,21 @@ certs = [
      "https://academy.langchain.com/certificates/3xcmtoeazf"),
     ("Introduction to Deep Agents", "LangChain Academy", "Oct 2026",
      "https://academy.langchain.com/certificates/j8e8eorymt"),
+    ("Claude Academy: Introduction to Model Context Protocol", "Anthropic", "Nov 2026",
+     "https://academy.claude.com/verify/eae016968fd67ab925a296ffba68b662"),
+    ("Claude Academy: Building effective human-agent teams (beta)", "Anthropic", "Nov 2026",
+     "https://academy.claude.com/verify/b162037f5d4fb9ff553e5e499938496c"),
+    ("EU AI Act Technical Compliance - Certificate of Completion", "Veritome Academy", "Dec 2026",
+     "https://academy.veritome.eu/certificate/CERT-AILIT-2026-1208-3KCTEX8G"),
+    ("EU AI Act for Financial Services: AI-literacy obligation (Regulation (EU) 2024/1689, Art. 4)", "Veritome Academy", "Dec 2026",
+     "https://academy.veritome.eu/certificate/CERT-AILIT-2026-1208-J6ZWTTPW"),
 ]
 for name, issuer, date, url in certs:
     p = doc.add_paragraph()
-    p.paragraph_format.space_after = Pt(1)
-    add_hyperlink(p, url, name, size=9.5, bold=False)
+    p.paragraph_format.space_after = Pt(0)
+    add_hyperlink(p, url, name, size=9, bold=False)
     r = p.add_run(f"  -  {issuer}, {date}")
-    r.font.size = Pt(9)
+    r.font.size = Pt(8.5)
     r.font.color.rgb = MUTED
 
 # ---------- Achievements ----------
@@ -302,14 +310,10 @@ para("PyTorch · TRL · Pydantic · JSON Schema · BM25 · sentence-transformers
      "Ollama · Groq · Gemini API · AWS Bedrock · Azure OpenAI · Streamlit · Django · Flask · React · "
      "scikit-learn · CUDA · pytest · GitHub Actions · Docker", size=9.5)
 
-# ---------- Languages ----------
-heading("Languages")
+# ---------- Languages & Availability ----------
+heading("Languages & Availability")
 para("German - CEFR B2  ·  English - Fluent  ·  Hindi - Native  ·  Gujarati - Native", size=9.5)
-
-# ---------- Availability ----------
-heading("Availability")
-para("Open to working student roles and a Master's thesis (agentic AI) - immediately - remote within Germany "
-     "or on-site in Bavaria. Residence: Hof, Germany.", size=9.5)
+para("Open to working student roles and a Master's thesis (agentic AI). Immediately. Remote within Germany or on-site in Bavaria.", size=9)
 
 import os
 out = os.path.join(os.path.dirname(__file__), "Prit_Dhanani_CV.docx")
