@@ -44,7 +44,7 @@ Broad LLM engineering identity: fine-tuning, alignment (SFT/DPO), retrieval, age
 - Real portrait photo, embedded in the page (the README's `assets/prit-dhanani.jpg` reference is stale).
 - Real client work with metrics: 35% retrieval efficiency gain, 22% chatbot accuracy gain, 30% faster deployment cycles, 3 production systems shipped to enterprise clients.
 - A live in-page Tark browser demo (simulated agent run).
-- Six certifications with verifiable credential URLs in the Certifications block (as of Dec 2026): the Microsoft Foundry multi-agent series, AZ-400 and LangChain Academy agent courses. Newer LinkedIn certifications are pending sync.
+- Seventeen certifications with verifiable credential URLs in the Certifications block (Microsoft Foundry multi-agent series, AZ-400, LangChain Academy agent courses, Hugging Face Agents Course, AWS Certified AI Practitioner, IBM SkillsBuild and Cognitive Class badges), plus eight more added Dec 2026 from LinkedIn (Anthropic Claude Academy series, Veritome Academy EU AI Act certificates) - 25 total.
 - No testimonials, press or client logos. Do not add any without a real, attributable source.
 
 ## Product Principles
